@@ -1,0 +1,37 @@
+function BookCard({ book, onDelete, onEdit }) {
+  return (
+    <div className="bg-white rounded shadow p-4">
+      <img
+        src={book.cover}
+        alt={book.title}
+        className="h-40 w-full object-cover mb-3"
+      />
+
+      <h2 className="text-lg font-bold">{book.title}</h2>
+      <p className="text-sm text-gray-600">{book.author}</p>
+
+      <p className="mt-2 text-sm">{book.description}</p>
+
+      <div className="flex gap-2 mt-3">
+        <button
+          onClick={() => onEdit(book)}
+          className="bg-yellow-500 text-white px-3 py-1 rounded"
+        >
+          Editar
+        </button>
+
+        <button className="bg-red-500 text-white px-3 py-1 rounded"
+          onClick={() => {
+            if (confirm("Deseja realmente excluir este livro?")) {
+                onDelete(book.id);
+            }
+        }}
+        >
+          Excluir
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default BookCard;
