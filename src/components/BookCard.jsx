@@ -1,4 +1,4 @@
-function BookCard({ book, onDelete, onEdit }) {
+function BookCard({ book, onDelete, onEdit, onToggleFavorite }) {
   return (
     <div className="bg-white rounded shadow p-4">
       <img
@@ -29,6 +29,14 @@ function BookCard({ book, onDelete, onEdit }) {
         >
           Excluir
         </button>
+
+        <button
+          onClick={() => onToggleFavorite(book.id)}
+          className="mt-2 text-yellow-500"
+        >
+          {book.favorite ? "★ Desfavoritar" : "☆ Favoritar"}
+        </button>
+
       </div>
     </div>
   );

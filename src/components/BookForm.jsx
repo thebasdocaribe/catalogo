@@ -12,6 +12,12 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       setAuthor(editingBook.author);
       setDescription(editingBook.description);
       setCover(editingBook.cover);
+    } else {
+       // 🔥 limpa quando sai da edição
+      setTitle("");
+      setAuthor("");
+      setDescription("");
+      setCover("");
     }
   }, [editingBook]);
 
@@ -24,7 +30,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       author,
       description,
       cover,
-      favorite: false
+      favorite: editingBook ? editingBook.favorite : false
     };
 
     if (editingBook) {
@@ -40,7 +46,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-4 rounded shadow mb-6">
+    <form onSubmit={handleSubmit} className="space-y-3">
       <h2 className="text-xl font-bold mb-4">
         {editingBook ? "Editar Livro" : "Adicionar Livro"}
       </h2>
@@ -76,23 +82,22 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         onChange={e => setDescription(e.target.value)}
       />
 
-      <button
-        type="submit"
-        className="bg-blue-500 text-white px-4 py-2 rounded"
-      >
-        {editingBook ? "Salvar Alterações" : "Adicionar"}
-      </button>
+      <div className="flex justify-end gap-2 mt-4">
+        <button
+            type="button"
+            onClick={onCancelEdit}
+            className="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded"
+          >
+            Cancelar
+        </button>
 
-        {editingBook && (
-            <button
-                type="button"
-                onClick={onCancelEdit}
-                className="bg-gray-400 text-white px-4 py-2 rounded"
-                >
-                Cancelar edição
-            </button>
-        )}
-
+        <button
+            type="submit"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+          >
+            {editingBook ? "Salvar" : "Adicionar"}
+        </button>
+        </div>
     </form>
   );
 }

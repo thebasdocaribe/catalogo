@@ -1,39 +1,55 @@
+//import dos hooks do react
 import { useState, useEffect } from "react";
-// Importes dos componentes de exibição e criação de livros
+//import dos componentes externos
 import BookCard from "../components/BookCard";
 import BookForm from "../components/BookForm";
+import Modal from "../components/Modal";
 
 function Home() {
 
-    // Estado responsável por armazenar e atualizar os livros
-    const [books, setBooks] = useState(() => {
-    const saved = localStorage.getItem("books");
-    return saved ? JSON.parse(saved) : [
-        {
-            id: "1",
-            title: "Duna",
-            author: "Frank Herbert",
-            description: "Sci-fi sobre política e religião",
-            cover: "https://covers.openlibrary.org/b/id/8168696-L.jpg",
-            favorite: false
-        }
-    ];
-});
-    const [editingBook, setEditingBook] = useState(null);
+    //constante para deixar pelo menos 1 livro como default
+    const defaultBook = {
+        id: "duna-default",
+        title: "Duna",
+        author: "Frank Herbert",
+        description: "Sci-fi sobre política e religião",
+        cover: "https://m.media-amazon.com/images/I/81zN7udGRUL._AC_UF1000,1000_QL80_.jpg",
+        favorite: false
+    };
 
-    // Função que adiciona um novo livro ao estado
+    const [books, setBooks] = useState(() => {
+        const saved = localStorage.getItem("favorites");
+
+            if (saved) {
+            const favorites = JSON.parse(saved);
+
+            return [defaultBook, ...favorites];
+        }
+
+        return [defaultBook];
+    });
+
+    const [editingBook, setEditingBook] = useState(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    // salva SOMENTE favoritos
+    useEffect(() => {
+        const favorites = books
+            .filter(book => book.favorite && book.id !== "duna-default");
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+    }, [books]);
+
     function addBook(book) {
         setBooks(prev => [...prev, book]);
     }
 
-    // Remove um livro pelo id
     function deleteBook(id) {
         setBooks(prev => prev.filter(book => book.id !== id));
     }
 
-    // Edita um livro pelo id 
     function startEdit(book) {
         setEditingBook(book);
+        setIsModalOpen(true);
     }
 
     function cancelEdit() {
@@ -43,44 +59,74 @@ function Home() {
     function updateBook(updatedBook) {
         setBooks(prev =>
             prev.map(book =>
-            book.id === updatedBook.id ? updatedBook : book
+                book.id === updatedBook.id ? updatedBook : book
             )
         );
         setEditingBook(null);
     }
 
-    useEffect(() => {
-        localStorage.setItem("books", JSON.stringify(books));
-    }, [books]);
+    function toggleFavorite(id) {
+        setBooks(prev =>
+            prev.map(book =>
+                book.id === id
+                    ? { ...book, favorite: !book.favorite }
+                    : book
+            )
+        );
+    }
 
     return (
-        // Container principal da página 
         <div className="min-h-screen bg-gray-100 p-10">
-        <h1 className="text-3xl font-bold mb-6">
-            Catálogo de Livros
-        </h1>
+            <h1 className="text-3xl font-bold mb-6">
+                Catálogo de Livros
+            </h1>
 
-        {/* Formulário responsável por adicionar novos livros */}
-        <BookForm 
-        onAddBook={addBook} 
-        onUpdateBook={updateBook}
-        editingBook={editingBook}
-        onCancelEdit={cancelEdit}
-        />
+            {isModalOpen && (
+                <Modal onClose={() => {
+                    setIsModalOpen(false);
+                    cancelEdit();
+                }}>
+                    <BookForm 
+                    onAddBook={(book) => {
+                        addBook(book);
+                        setIsModalOpen(false);
+                    }}
+                    onUpdateBook={(book) => {
+                        updateBook(book);
+                        setIsModalOpen(false);
+                    }}
+                    editingBook={editingBook}
+                    onCancelEdit={() => {
+                        cancelEdit();
+                        setIsModalOpen(false);
+                    }}
+                    />
+                </Modal>
+            )}
 
-        {/* Grid que renderiza os livros dinamicamente */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {books.map(book => (
-            <BookCard 
-            key={book.id} 
-            book={book} 
-            onDelete={deleteBook}
-            onEdit={startEdit}
-            />
-            ))}
-        </div>
+            <button
+                onClick={() => {
+                    setEditingBook(null); // garantindo modo "novo"
+                    setIsModalOpen(true);
+                }}
+                className="bg-blue-600 hover:bg-blue-700 transition text-white px-5 py-2 rounded-lg mb-6 shadow"
+                >
+                + Adicionar Livro
+            </button>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {books.map(book => (
+                    <BookCard 
+                        key={book.id} 
+                        book={book} 
+                        onDelete={deleteBook}
+                        onEdit={startEdit}
+                        onToggleFavorite={toggleFavorite}
+                    />
+                ))}
+            </div>
         </div>
     );
-    }
+}
 
 export default Home;
