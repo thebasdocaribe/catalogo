@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 
 function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
+  // Estados controlados do formulário
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [description, setDescription] = useState("");
   const [cover, setCover] = useState("");
+
+  // Quando um livro é selecionado para edição,
+  // o formulário é preenchido automaticamente.
 
   useEffect(() => {
     if (editingBook) {
@@ -13,7 +17,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       setDescription(editingBook.description);
       setCover(editingBook.cover);
     } else {
-       // 🔥 limpa quando sai da edição
+       // Limpa o formulário quando sai do modo de edição
       setTitle("");
       setAuthor("");
       setDescription("");
@@ -24,6 +28,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
   function handleSubmit(e) {
     e.preventDefault();
 
+    // Objeto padronizado do livro
     const bookData = {
       id: editingBook ? editingBook.id : crypto.randomUUID(),
       title,
@@ -33,12 +38,14 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       favorite: editingBook ? editingBook.favorite : false
     };
 
+    // Decide entre criar ou atualizar
     if (editingBook) {
       onUpdateBook(bookData);
     } else {
       onAddBook(bookData);
     }
 
+    // Limpa após envio
     setTitle("");
     setAuthor("");
     setDescription("");
@@ -82,7 +89,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         onChange={e => setDescription(e.target.value)}
       />
 
-      <div className="flex justify-end gap-2 mt-4">
+      <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
         <button
             type="button"
             onClick={onCancelEdit}
@@ -93,7 +100,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
 
         <button
             type="submit"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded ml-3"
           >
             {editingBook ? "Salvar" : "Adicionar"}
         </button>

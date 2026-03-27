@@ -7,7 +7,7 @@ import Modal from "../components/Modal";
 
 function Home() {
 
-    //constante para deixar pelo menos 1 livro como default
+    // Livro padrão exibido sempre na aplicação
     const defaultBook = {
         id: "duna-default",
         title: "Duna",
@@ -17,6 +17,7 @@ function Home() {
         favorite: false
     };
 
+    // Inicialização com dados do localStorage
     const [books, setBooks] = useState(() => {
         const saved = localStorage.getItem("favorites");
 
@@ -32,7 +33,7 @@ function Home() {
     const [editingBook, setEditingBook] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    // salva SOMENTE favoritos
+    // Salva apenas favoritos
     useEffect(() => {
         const favorites = books
             .filter(book => book.favorite && book.id !== "duna-default");
@@ -40,23 +41,28 @@ function Home() {
     }, [books]);
 
     function addBook(book) {
+        // Adiciona novo livro ao catálogo
         setBooks(prev => [...prev, book]);
     }
 
     function deleteBook(id) {
+        // Remove livro pelo ID
         setBooks(prev => prev.filter(book => book.id !== id));
     }
 
     function startEdit(book) {
+        // Abre modal em modo de edição
         setEditingBook(book);
         setIsModalOpen(true);
     }
 
     function cancelEdit() {
+        // Sai do modo edição
         setEditingBook(null);
     }
 
     function updateBook(updatedBook) {
+        // Atualiza livro ja existente
         setBooks(prev =>
             prev.map(book =>
                 book.id === updatedBook.id ? updatedBook : book
@@ -66,6 +72,7 @@ function Home() {
     }
 
     function toggleFavorite(id) {
+        // Alterna o estado de favorito
         setBooks(prev =>
             prev.map(book =>
                 book.id === id
