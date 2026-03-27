@@ -1,6 +1,5 @@
 function BookCard({ book, onDelete, onEdit, onToggleFavorite }) {
-  // Componente responsável por exibir as informações de um livro
-  // e disparar ações de editar, excluir e favoritar.
+  // Componente responsável por exibir as informações de um livro e disparar ações de editar, excluir e favoritar.
   return (
     <div className="bg-white rounded shadow p-4">
        {/* Capa do livro */}

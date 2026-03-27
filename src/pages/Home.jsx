@@ -1,6 +1,5 @@
-//import dos hooks do react
 import { useState, useEffect } from "react";
-//import dos componentes externos
+//import de componentes
 import BookCard from "../components/BookCard";
 import BookForm from "../components/BookForm";
 import Modal from "../components/Modal";

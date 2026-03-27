@@ -8,8 +8,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
   const [cover, setCover] = useState("");
   const [genre, setGenre] = useState(""); // Gênero para filtrar livros
 
-  // Quando um livro é selecionado para edição,
-  // o formulário é preenchido automaticamente.
+  // Quando um livro é selecionado para edição, o formulário é preenchido automaticamente.
 
   useEffect(() => {
     if (editingBook) {
@@ -67,6 +66,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         {editingBook ? "Editar Livro" : "Adicionar Livro"}
       </h2>
 
+      {/* entrada de título */}
       <input className="w-full border p-2 mb-2"
         required
         type="text"
@@ -75,6 +75,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         onChange={e => setTitle(e.target.value)}
       />
 
+      {/* entrada de autor */}
       <input className="w-full border p-2 mb-2"
         type="text"
         placeholder="Autor"
@@ -82,6 +83,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         onChange={e => setAuthor(e.target.value)}
       />
 
+      {/* entrada de url da capa */}
       <input className="w-full border p-2 mb-2"
         type="text"
         placeholder="URL da capa"
@@ -89,12 +91,14 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         onChange={e => setCover(e.target.value)}
       />
 
+      {/* entrada de descrição */}
       <textarea className="w-full border p-2 mb-2"
         placeholder="Descrição"
         value={description}
         onChange={e => setDescription(e.target.value)}
       />
 
+      {/* Filtro de gêneros de livros */}
       <select className="w-full border p-2 mb-2"
         required
         value={genre}
