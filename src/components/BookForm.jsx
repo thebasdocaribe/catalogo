@@ -6,6 +6,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
   const [author, setAuthor] = useState("");
   const [description, setDescription] = useState("");
   const [cover, setCover] = useState("");
+  const [genre, setGenre] = useState(""); // Gênero para filtrar livros
 
   // Quando um livro é selecionado para edição,
   // o formulário é preenchido automaticamente.
@@ -22,11 +23,18 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       setAuthor("");
       setDescription("");
       setCover("");
+      setGenre("");
     }
   }, [editingBook]);
 
   function handleSubmit(e) {
     e.preventDefault();
+
+        // Validação obrigatória
+    if (!title.trim() || !genre.trim()) {
+      alert("Título e gênero são obrigatórios.");
+      return;
+    }
 
     // Objeto padronizado do livro
     const bookData = {
@@ -35,6 +43,7 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
       author,
       description,
       cover,
+      genre,
       favorite: editingBook ? editingBook.favorite : false
     };
 
@@ -58,36 +67,46 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
         {editingBook ? "Editar Livro" : "Adicionar Livro"}
       </h2>
 
-      <input
+      <input className="w-full border p-2 mb-2"
+        required
         type="text"
         placeholder="Título"
-        className="w-full border p-2 mb-2"
         value={title}
         onChange={e => setTitle(e.target.value)}
       />
 
-      <input
+      <input className="w-full border p-2 mb-2"
         type="text"
         placeholder="Autor"
-        className="w-full border p-2 mb-2"
         value={author}
         onChange={e => setAuthor(e.target.value)}
       />
 
-      <input
+      <input className="w-full border p-2 mb-2"
         type="text"
         placeholder="URL da capa"
-        className="w-full border p-2 mb-2"
         value={cover}
         onChange={e => setCover(e.target.value)}
       />
 
-      <textarea
+      <textarea className="w-full border p-2 mb-2"
         placeholder="Descrição"
-        className="w-full border p-2 mb-2"
         value={description}
         onChange={e => setDescription(e.target.value)}
       />
+
+      <select className="w-full border p-2 mb-2"
+        required
+        value={genre}
+        onChange={e => setGenre(e.target.value)}
+        >
+        <option value="">Selecione um Gênero</option>
+        <option value="Terror">Terror</option>
+        <option value="Tragedia">Tragédia</option>
+        <option value="Comedia">Comédia</option>
+        <option value="Aventura">Aventura</option>
+        <option value="Outros">Outros</option>
+      </select>
 
       <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
         <button
@@ -98,9 +117,8 @@ function BookForm({ onAddBook, onUpdateBook, editingBook, onCancelEdit }) {
             Cancelar
         </button>
 
-        <button
+        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded ml-3"
             type="submit"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded ml-3"
           >
             {editingBook ? "Salvar" : "Adicionar"}
         </button>

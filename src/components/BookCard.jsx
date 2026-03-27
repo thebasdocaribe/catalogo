@@ -4,24 +4,26 @@ function BookCard({ book, onDelete, onEdit, onToggleFavorite }) {
   return (
     <div className="bg-white rounded shadow p-4">
        {/* Capa do livro */}
-      <img
+      <img className="h-40 w-full object-cover mb-3"
         src={book.cover}
         alt={book.title}
-        className="h-40 w-full object-cover mb-3"
       />
 
       {/* Título e autor */}
       <h2 className="text-lg font-bold">{book.title}</h2>
       <p className="text-sm text-gray-600">{book.author}</p>
 
+      <p className="text-xs text-blue-600 mt-1">
+        {book.genre}
+      </p>
+
       {/* Descrição */}
       <p className="mt-2 text-sm">{book.description}</p>
 
       {/* Ações */}
       <div className="flex gap-2 mt-3">
-        <button
+        <button className="bg-yellow-500 text-white px-3 py-1 rounded"
           onClick={() => onEdit(book)}
-          className="bg-yellow-500 text-white px-3 py-1 rounded"
         >
           Editar
         </button>
@@ -37,9 +39,8 @@ function BookCard({ book, onDelete, onEdit, onToggleFavorite }) {
           Excluir
         </button>
 
-        <button
-          onClick={() => onToggleFavorite(book.id)}
-          className="mt-2 text-yellow-500"
+        <button className="mt-2 text-yellow-500"
+          onClick={() => onToggleFavorite(book.id)}    
         >
           {book.favorite ? "★ Desfavoritar" : "☆ Favoritar"}
         </button>

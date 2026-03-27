@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import BookCard from "../components/BookCard";
 import BookForm from "../components/BookForm";
 import Modal from "../components/Modal";
+import FavoritesBar from "../components/FavoritesBar";
 
 function Home() {
 
@@ -14,7 +15,8 @@ function Home() {
         author: "Frank Herbert",
         description: "Sci-fi sobre política e religião",
         cover: "https://m.media-amazon.com/images/I/81zN7udGRUL._AC_UF1000,1000_QL80_.jpg",
-        favorite: false
+        favorite: false,
+        genre: "Aventura" //novo campo referente a feature de filtro
     };
 
     // Inicialização com dados do localStorage
@@ -32,12 +34,13 @@ function Home() {
 
     const [editingBook, setEditingBook] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedGenre, setSelectedGenre] = useState("");
 
     // Salva apenas favoritos
     useEffect(() => {
         const favorites = books
             .filter(book => book.favorite && book.id !== "duna-default");
-        localStorage.setItem("favorites", JSON.stringify(favorites));
+        localStorage.setItem("favoritesBooks", JSON.stringify(favorites));
     }, [books]);
 
     function addBook(book) {
@@ -82,11 +85,20 @@ function Home() {
         );
     }
 
+    const filteredBooks = selectedGenre
+    ? books.filter(book => book.genre ===selectedGenre)
+    : books;
+
     return (
         <div className="min-h-screen bg-gray-100 p-10">
             <h1 className="text-3xl font-bold mb-6">
                 Catálogo de Livros
             </h1>
+
+            <FavoritesBar 
+                books={books}
+                onToggleFavorite={toggleFavorite}
+            />
 
             {isModalOpen && (
                 <Modal onClose={() => {
@@ -111,18 +123,33 @@ function Home() {
                 </Modal>
             )}
 
-            <button
-                onClick={() => {
-                    setEditingBook(null); // garantindo modo "novo"
+            <div className="flex items-center mb-6">
+                <button
+                    onClick={() => {
+                    setEditingBook(null);
                     setIsModalOpen(true);
-                }}
-                className="bg-blue-600 hover:bg-blue-700 transition text-white px-5 py-2 rounded-lg mb-6 shadow"
+                    }}
+                    className="bg-blue-600 hover:bg-blue-700 transition text-white px-5 py-2 rounded-lg shadow"
                 >
-                + Adicionar Livro
-            </button>
+                    + Adicionar Livro
+                </button>
+
+                <select
+                    className="border p-2 rounded ml-4"
+                    value={selectedGenre}
+                    onChange={e => setSelectedGenre(e.target.value)}
+                >
+                    <option value="">Todos os gêneros</option>
+                    <option value="Terror">Terror</option>
+                    <option value="Tragedia">Tragédia</option>
+                    <option value="Comedia">Comédia</option>
+                    <option value="Aventura">Aventura</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {books.map(book => (
+                {filteredBooks.map(book => (
                     <BookCard 
                         key={book.id} 
                         book={book} 
